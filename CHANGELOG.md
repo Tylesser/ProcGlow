@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.1
+
+- Options page: long help texts (such as the one under **Warn when a proc is about to end**) no longer run over the rows below them, and the notes are a lighter grey that is easy to read, also next to greyed-out options.
+
 ## 1.6.0
 
 - **Warning before a proc ends** (off until you switch it on, in the new **Ending soon** section): in a buff proc's last seconds (2 by default, 1 to 5) its glow pulses faster and its art flashes, with a sound if you pick one. It works for buff procs (Shadow Trance, Clearcasting, Heating Up, Missile Barrage, the seal echoes and your own procs), not for Overpower, Revenge and the other abilities that light up after a dodge or parry: the game gives no time for those. In a fight the game hides your buffs' times, so there it counts from when the proc lit, for buffs you track in the cooldown manager.

@@ -14,6 +14,30 @@ local LABEL_WIDTH, PICKER_WIDTH, ROW, GAP = 200, 220, 26, 6
 local SIDE_W, SIDE_GAP = 170, 16 -- the preview's column right of the options
 local PROFILE_H, CONFIRM_TIME = 92, 4
 local panel, content, rows, items = nil, nil, {}, {}
+-- Notes and help texts: a light grey that reads on the dark page (GameFontDisableSmall's grey, faded with a greyed
+-- row, was unreadable: the user's screenshot, 2026-11-28).
+local NOTE_R, NOTE_G, NOTE_B = 0.8, 0.8, 0.8
+
+local function NoteText(parent)
+  local note = parent:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  note:SetTextColor(NOTE_R, NOTE_G, NOTE_B)
+  note:SetJustifyH("LEFT")
+  return note
+end
+
+-- A wrapped text's height: measured once drawn, else from its length (font strings measure 0 before their first
+-- draw), about 5.9 px per character and 13 px per line.
+local function TextHeight(text, width)
+  local value = text:GetText() or ""
+  if value == "" then
+    return 0
+  end
+  local measured = text.GetStringHeight and text:GetStringHeight() or 0
+  if measured and measured > 1 then
+    return measured
+  end
+  return math.ceil(#value / math.max(1, math.floor(width / 5.9))) * 13
+end
 
 local function Value(key)
   return Q.DB()[key]
@@ -29,9 +53,12 @@ local function OptionRow(parent, option, width)
   row:SetSize(width, ROW)
   row.option = option
   local kind = option.kind or "check"
-  local note = row:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
-  note:SetJustifyH("LEFT")
-  row.note = note
+  -- the note lives on a frame of its own beside the row, so a greyed row (alpha 0.5) doesn't fade the reason why
+  local noteFrame = CreateFrame("Frame", nil, parent)
+  noteFrame:SetAllPoints(row)
+  local note = NoteText(noteFrame)
+  row.note, row.noteFrame = note, noteFrame
+  local noteWidth, noteBelow = 0, false
 
   if kind == "check" then
     local check = T.Check(row, option.name)
@@ -42,7 +69,8 @@ local function OptionRow(parent, option, width)
     end)
     row.check = check
     note:SetPoint("TOPLEFT", check.Text, "BOTTOMLEFT", 0, -2)
-    note:SetWidth(width - 40)
+    noteWidth, noteBelow = width - 40, true
+    note:SetWidth(noteWidth)
   elseif kind == "button" then
     local button = T.Button(row, 160, 22, option.name)
     button:SetPoint("LEFT", row, "LEFT", 4, 0)
@@ -100,7 +128,8 @@ local function OptionRow(parent, option, width)
         row:SetHeight(math.max(ROW, option.rowHeight or ROW))
       end
       note:SetPoint("TOPLEFT", picker, "BOTTOMLEFT", 2, -2)
-      note:SetWidth(width - LABEL_WIDTH - 4)
+      noteWidth, noteBelow = width - LABEL_WIDTH - 4, true
+      note:SetWidth(noteWidth)
     elseif kind == "stepper" then
       local less = T.Button(row, 22, 22, "<")
       less:SetPoint("LEFT", row, "LEFT", LABEL_WIDTH, 0)
@@ -126,6 +155,16 @@ local function OptionRow(parent, option, width)
       note:SetPoint("LEFT", more, "RIGHT", 10, 0)
       note:SetPoint("RIGHT", row, "RIGHT", 0, 0)
     end
+  end
+
+  -- How far a note under the row reaches past it (the help text of a check can be several lines: it ran over the
+  -- next rows while the page left room for one, the user's screenshot, 2026-11-28).
+  function row.Below()
+    if not noteBelow then
+      return 0
+    end
+    local height = TextHeight(note, noteWidth)
+    return height > 0 and height + 2 or 0
   end
 
   function row.Refresh()
@@ -180,10 +219,9 @@ local function ProfileBlock(parent, width)
   end
   Label(L["Profile"], 0)
   Label(L["New profile"], -(ROW + GAP))
-  local note = block:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+  local note = NoteText(block)
   note:SetPoint("TOPLEFT", block, "TOPLEFT", LABEL_WIDTH + 2, -(2 * (ROW + GAP)) - 2)
   note:SetWidth(width - LABEL_WIDTH - 10)
-  note:SetJustifyH("LEFT")
   local said
   local function Say(text)
     said = text
@@ -270,7 +308,7 @@ local function Layout()
     elseif item.row then
       item.row:ClearAllPoints()
       item.row:SetPoint("TOPLEFT", content, "TOPLEFT", 0, -y)
-      y = y + item.row:GetHeight() + GAP + item.extra
+      y = y + item.row:GetHeight() + GAP + item.row.Below()
     else
       local holder = item.sub.holder
       if holder then
@@ -349,10 +387,9 @@ local function Build()
     Q.Set(toggle.key, self:GetChecked() and true or false)
   end)
   panel.main = main
-  local desc = content:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  local desc = NoteText(content)
   desc:SetPoint("TOPLEFT", main, "BOTTOMLEFT", 4, -4)
   desc:SetWidth(width - 10)
-  desc:SetJustifyH("LEFT")
   desc:SetText(toggle.desc or "")
   local y = top + 30 + math.max(28, math.ceil((#(toggle.desc or "")) / math.floor(width / 5.9)) * 13) + 12
 
@@ -372,9 +409,7 @@ local function Build()
     else
       local row = OptionRow(content, option, width)
       rows[#rows + 1] = row
-      local extra = (option.desc and (option.kind or "check") == "check") and 14 or 0
-      items[#items + 1] = { option = option, row = row,
-        extra = extra + (option.kind == "choice" and option.Disabled and 10 or 0) }
+      items[#items + 1] = { option = option, row = row }
     end
   end
   Layout()
@@ -390,6 +425,12 @@ local function CreateOptions()
       Build()
     end
     Refresh()
+    -- the notes measure once drawn: lay the rows out again next frame
+    C_Timer.After(0, function()
+      if content then
+        Layout()
+      end
+    end)
   end)
   -- shown in Tylesser's own settings window (Tylesser.lua T.RegisterOptions, 2026-11-28)
   ns.optionsCategory = ns.T.RegisterOptions(panel, ns.TITLE)
