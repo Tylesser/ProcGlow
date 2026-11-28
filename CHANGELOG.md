@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.0
+
+- Proc art comes alive: on every Proc Glow art piece the emblem moves (Overpower's swords clash, Execute's axe and the Hammer of Wrath swing, rays and seal rings turn, flames flicker, the shaman's lightning flashes, Victory Rush's arrow and the arcane missiles surge, Mongoose Bite's fangs snap, the scales of Justice tip, the claws of Counterattack flash in turn), and the sparkles, embers and motes drift along the arc, fading in and out. The sixteen styles move too: flames lick, runes light up in turn, feathers flutter, moons rock, lightning flashes, leaves sway, shards glint, stars twinkle, swords thrust, daggers rock, arrows fly along the arc, claw marks flash, skulls float, snowflakes turn and drift, the rays pulse and the sigils turn. Also in the preview and in the gallery of all arts. Needs a game restart, not just a reload, the first time (new texture files).
+
 ## 1.6.1
 
 - Options page: long help texts (such as the one under **Warn when a proc is about to end**) no longer run over the rows below them, and the notes are a lighter grey that is easy to read, also next to greyed-out options.

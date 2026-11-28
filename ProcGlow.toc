@@ -18,4 +18,6 @@ Shim.lua
 Profiles.lua
 ProcGlow.lua
 ProcArt.lua
+ProcArtMotion.lua
+ProcArtStyleMotion.lua
 Options.lua
