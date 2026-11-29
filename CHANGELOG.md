@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.1
+
+- Art on the top and bottom places: the emblems of the Proc Glow art now stand upright there, moving parts included, instead of lying on their side. The spell's icon look also shows its icons above and below you now, upright.
+
 ## 1.8.0
 
 - Heating Up: Pyroblast now glows at 3 stacks in fights where the game hides your whole buff list (seen in a dungeon). Proc Glow then counts the stacks from Pyroblast's cast time. `/procglow report` says when the game hides your buffs.
