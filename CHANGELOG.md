@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.0
+
+- Heating Up: Pyroblast now glows at 3 stacks in fights where the game hides your whole buff list (seen in a dungeon). Proc Glow then counts the stacks from Pyroblast's cast time. `/procglow report` says when the game hides your buffs.
+- New `/procglow record`: records what Proc Glow sees during your next fights (buff stacks, Heating Up's reading from Pyroblast's cast time, what glows) into the addon's saved file, for 10 minutes or until `/procglow record stop`. Type `/reload` afterwards and send `WTF\Account\<account>\<realm>\<character>\SavedVariables\ProcGlow.lua` with your bug report. It changes nothing the glow does.
+
 ## 1.7.0
 
 - Proc art comes alive: on every Proc Glow art piece the emblem moves (Overpower's swords clash, Execute's axe and the Hammer of Wrath swing, rays and seal rings turn, flames flicker, the shaman's lightning flashes, Victory Rush's arrow and the arcane missiles surge, Mongoose Bite's fangs snap, the scales of Justice tip, the claws of Counterattack flash in turn), and the sparkles, embers and motes drift along the arc, fading in and out. The sixteen styles move too: flames lick, runes light up in turn, feathers flutter, moons rock, lightning flashes, leaves sway, shards glint, stars twinkle, swords thrust, daggers rock, arrows fly along the arc, claw marks flash, skulls float, snowflakes turn and drift, the rays pulse and the sigils turn. Also in the preview and in the gallery of all arts. Needs a game restart, not just a reload, the first time (new texture files).

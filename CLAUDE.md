@@ -26,3 +26,7 @@ user's request). **WoW Forever only** (Interface 16001), like Codex. Workspace c
 - Ending soon (2026-11-28, in the shared ProcGlow.lua: `P.Endings`, `P.HookRefresh`, `P.EndSounds`, ProcArt's
   `piece.flash` / `A.SetFlash`): see the comment block above `P.ViewerAuras` and Codex's CLAUDE.md. Options
   `procEndWarn` (off), `procEndTime` (2 s), `procEndSound` ("none"), section "Ending soon" at the end of the page.
+- `/procglow record [stop]` (2026-11-29, in the shared ProcGlow.lua: `P.Record`, `P.RecordTick`): one line per change of what the
+  glow sees, into `ProcGlowCharDB.procRecord` (per character, outside the profiles), 10 minutes or 1500 lines; the
+  player `/reload`s and sends `WTF\Account\<account>\<realm>\<character>\SavedVariables\ProcGlow.lua`. Line format: the
+  comment above `P.REC_TIME`. Read the file with care: it is the player's own (no personal data is recorded).

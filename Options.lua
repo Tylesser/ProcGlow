@@ -465,6 +465,8 @@ SlashCmdList.TYLESSERPROCGLOW = function(msg)
     end
   elseif command == "report" then
     P.Report()
+  elseif command == "record" or command:match("^record%s") then
+    P.Record(command:match("^record%s+(.+)$"))
   elseif command == "profile" or command:match("^profile%s") then
     local R = Q.profiles
     local name = strtrim(msg or ""):match("^%S+%s+(.+)$")
@@ -482,6 +484,6 @@ SlashCmdList.TYLESSERPROCGLOW = function(msg)
     Q.Set(Q.toggle.key, command == "on")
     print(ns.PREFIX .. (command == "on" and L["on."] or L["off."]))
   else
-    print(ns.PREFIX .. L["/procglow opens the options. /procglow test shows the art, /procglow arts every art, /procglow report what each glow is doing, /procglow profile <name> switches profile, /procglow on | off, /procglow feedback."])
+    print(ns.PREFIX .. L["/procglow opens the options. /procglow test shows the art, /procglow arts every art, /procglow report what each glow is doing, /procglow record records it for a few fights, /procglow profile <name> switches profile, /procglow on | off, /procglow feedback."])
   end
 end
