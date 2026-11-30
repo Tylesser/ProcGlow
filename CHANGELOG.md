@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.2
+
+- Tylesser settings window: drag its bottom right corner to make it bigger, and each addon in its list shows its icon.
+
 ## 1.8.1
 
 - Art on the top and bottom places: the emblems of the Proc Glow art now stand upright there, moving parts included, instead of lying on their side. The spell's icon look also shows its icons above and below you now, upright.
