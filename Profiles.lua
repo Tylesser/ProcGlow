@@ -24,7 +24,8 @@ Q.profiles = R
 R.DEFAULT = "Default"
 R.MAX_NAME = 32
 local META = { profiles = true, profileActive = true }
-local KEEP = { procEachFolded = true } -- which lists are folded on the page: how it looks, not a setting
+-- which lists are folded on the page and the windows' Alt + drag scale (Shim.lua UI.Panel): how it looks, not a setting
+local KEEP = { procEachFolded = true, panelScale = true }
 local MAX_DEPTH = 20
 
 local function Saved()

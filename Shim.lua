@@ -172,8 +172,19 @@ function UI.Picker(parent, width, height)
   return button
 end
 
+-- The shared files' free windows (the spell picker, the art gallery; named, on UIParent) also scale with Alt + drag
+-- of a corner (Tylesser.lua T.Scalable, 2026-12-04), kept in ProcGlowDB.panelScale: outside the profiles
+-- (Profiles.lua KEEP). Done here so ProcGlow.lua / ProcArt.lua stay Codex's files.
 function UI.Panel(frame)
   T.Stone(frame)
+  local name = frame.GetName and frame:GetName()
+  if name and frame:GetParent() == UIParent then
+    local db = Q.DB()
+    if type(db.panelScale) ~= "table" then
+      db.panelScale = {}
+    end
+    T.Scalable(frame, (name:gsub("^" .. ns.PROC_FRAMES, "")), db.panelScale) -- ProcPicker, ProcArtGallery
+  end
 end
 
 function UI.CloseButton(parent)

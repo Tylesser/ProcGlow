@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.0
+
+- Hold **Alt** and drag a corner of the spell picker or the art gallery to make it bigger or smaller (kept outside profiles). Alt + right-click a corner gives it its normal size back; each window keeps its size.
+
 ## 1.8.3
 
 - Tylesser settings window: each addon's row in the list shows only its icon (hover it for the name); sub-pages keep their names.

@@ -21,6 +21,8 @@ A World of Warcraft addon for **WoW Forever** that makes your **action buttons g
 
 If you use Codex, its own proc glow does the same; while this addon is loaded, Codex leaves the job to it.
 
+- **Bigger or smaller**: hold Alt and drag a corner of the spell picker or the art gallery to change its size; Alt + right-click a corner gives it its normal size back.
+
 ## Usage
 
 - `/procglow`, or Esc > Options > AddOns > **Tylesser** > Open Tylesser settings. The options open in Tylesser's own settings window.
