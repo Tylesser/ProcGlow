@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.12.0
+
+- Proc art: 86 new pieces to choose from under Art. Each proc with Proc Glow art has two more moving designs (design A and B) and a show that bursts in when it lights (swords clash in a shower of sparks, an axe falls, a hammer drops down a beam of light, a seal stamps down when the stacks are full, a fire blast at full Heating Up). For any proc: twelve moving styles (storm ribbon, phoenix wing, orrery, rune river, spirit flames, blooming thorns, floating prisms, void rift, comet, shockwave, dragon scales, halo wing) and fourteen shows with real-looking fire, smoke, sparks, lightning, ice and steel (fire blast, summoning circle, portal, pillar of light, lightning strike, crystal growth, wings unfold, blade storm, crest slam, meteor, arcane bloom, frost nova, shadow smoke, totem rise). "Show all arts" has a tab for each kind: the moving ones move there, a show plays when you point at it. "Show detail" is Full by default (as many particles as the preview, with their soft glow, long glowing trails, motion blur on flying weapons and light sliding along the steel); "Lighter" uses fewer for slower computers.
+
 ## 1.11.0
 
 - Each Edit Mode layout keeps its own place for the proc art: switch layouts and the art goes where you put it in that layout. A layout you haven't arranged yet uses the place you had before.

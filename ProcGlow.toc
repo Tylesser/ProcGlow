@@ -20,4 +20,8 @@ ProcGlow.lua
 ProcArt.lua
 ProcArtMotion.lua
 ProcArtStyleMotion.lua
+ProcShow.lua
+ProcShowTex.lua
+ProcShowArcs.lua
+ProcShowFx.lua
 Options.lua
