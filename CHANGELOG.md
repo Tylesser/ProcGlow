@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.11.0
+
+- Each Edit Mode layout keeps its own place for the proc art: switch layouts and the art goes where you put it in that layout. A layout you haven't arranged yet uses the place you had before.
+
 ## 1.10.0
 
 - Proc Glow's picker and art gallery and the Tylesser settings window work with a controller in gamepad mode: the cursor moves into a window when it opens and B closes it.
