@@ -3,7 +3,7 @@
 ## Notes: Action buttons glow when an ability procs, with art beside your character and an optional sound. For WoW Forever.
 ## Author: Tylesser
 ## Version: @project-version@
-## SavedVariables: ProcGlowDB
+## SavedVariables: ProcGlowDB, TylesserTheme
 ## SavedVariablesPerCharacter: ProcGlowCharDB
 ## IconTexture: Interface\AddOns\ProcGlow\Media\Icon
 ## X-License: MIT

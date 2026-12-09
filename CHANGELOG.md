@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.13.0
+
+- Proc shows: an object's glow now always draws under the object. The game drew them in no fixed order, and a glow on top washed objects out into flat bright shapes (Echo of Command's crowns).
+- Proc art no longer shows during a fight while the ability's own cooldown runs (Hammer of Wrath at 20 % health showed its art on cooldown: the game hides cooldown times in fights, so the art now reads the cooldown state it still gives).
+- Themes: pick one of eight looks (Runestone, Hearthwood, Classic, Slate, Dusk, Obsidian, Onyx, Bronze) with **Theme** at the top of the Tylesser settings window. One theme for every Tylesser addon, the same as Codex's when Codex is installed; it shows after a reload.
+
 ## 1.12.0
 
 - Proc art: 86 new pieces to choose from under Art. Each proc with Proc Glow art has two more moving designs (design A and B) and a show that bursts in when it lights (swords clash in a shower of sparks, an axe falls, a hammer drops down a beam of light, a seal stamps down when the stacks are full, a fire blast at full Heating Up). For any proc: twelve moving styles (storm ribbon, phoenix wing, orrery, rune river, spirit flames, blooming thorns, floating prisms, void rift, comet, shockwave, dragon scales, halo wing) and fourteen shows with real-looking fire, smoke, sparks, lightning, ice and steel (fire blast, summoning circle, portal, pillar of light, lightning strike, crystal growth, wings unfold, blade storm, crest slam, meteor, arcane bloom, frost nova, shadow smoke, totem rise). "Show all arts" has a tab for each kind: the moving ones move there, a show plays when you point at it. "Show detail" is Full by default (as many particles as the preview, with their soft glow, long glowing trails, motion blur on flying weapons and light sliding along the steel); "Lighter" uses fewer for slower computers.
