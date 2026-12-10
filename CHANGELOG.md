@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.13.1
+
+- The Tylesser settings window lists the addons in one column, each with its icon and name.
+
 ## 1.13.0
 
 - Proc shows: an object's glow now always draws under the object. The game drew them in no fixed order, and a glow on top washed objects out into flat bright shapes (Echo of Command's crowns).
