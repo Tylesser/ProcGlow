@@ -7,7 +7,7 @@ A World of Warcraft addon for **WoW Forever** that makes your **action buttons g
 ## Features
 
 - **Reactive abilities glow** while they can be used: Overpower, Revenge, Execute, Riposte, Counterattack, Mongoose Bite, Hammer of Wrath (and Victory Rush where the game has it).
-- **Buff procs glow** the spells they empower: Shadow Bolt with Shadow Trance (Nightfall), Arcane Missiles with Missile Barrage, Pyroblast at 3 stacks of Heating Up, the paladin's seals with Unsealed Wrath's echoes at 3 stacks. Clearcasting shows only its art, no glow on the buttons.
+- **Buff procs glow** the spells they empower: Shadow Bolt with Shadow Trance (Nightfall), Arcane Missiles with Missile Barrage, Pyroblast at 3 stacks of Heating Up, the paladin's seals with Unsealed Wrath's echoes at 3 stacks. Clearcasting shows only its art, no glow on the buttons, and so does Arcane Blast: its art counts the four stacks, one arc segment and one diamond each, and bursts at four.
 - What the game already lights itself keeps the game's glow.
 - **Glow styles**: the game's spell alert, a pulsing border, marching sparkles, a soft glow, a flash or a ring. Colour (gold, class or a fixed colour), pulse speed and thickness.
 - **Cooldown manager**: the glow on its icons too, and optionally in place of the game's square glow.
@@ -34,7 +34,7 @@ If you use Codex, its own proc glow does the same; while this addon is loaded, C
 
 ## Why doesn't a proc glow?
 
-- **In a fight the game hides your buffs from addons.** Buff procs (the paladin's echoes, Shadow Trance, Missile Barrage, your own procs) then light only while that buff is tracked in the game's **cooldown manager**, which Proc Glow can still read. Add the buff to its tracked buffs (icons or bars). Heating Up is the exception: its stacks show in Pyroblast's cast time, which stays readable.
+- **In a fight the game hides your buffs from addons.** Buff procs (the paladin's echoes, Shadow Trance, Missile Barrage, your own procs) then light only while that buff is tracked in the game's **cooldown manager**, which Proc Glow can still read. Add the buff to its tracked buffs (icons or bars). Heating Up and Arcane Blast are the exceptions: their stacks show in Pyroblast's cast time and Arcane Blast's mana cost, which stay readable.
 - **The paladin's echoes** come from the **Unsealed Wrath** talent. At 3 stacks of an echo the seals you could switch to glow (not the one you have on), and the echo's art shows; one or two stacks only build up the glow. Seal of the Crusader has no echo. In a fight, track Unsealed Wrath in the cooldown manager.
 - **Reactive abilities** (Overpower, Execute, Hammer of Wrath, ...) need no setup: they glow whenever the game lets you use them.
 - Still nothing? Type `/procglow report` while the proc is up and send what it prints with `/procglow feedback`. If it only goes wrong in a fight, use `/procglow record` (above) and send the file.

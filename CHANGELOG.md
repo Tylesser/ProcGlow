@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.14.0
+
+- Arcane Blast gets its own art beside your character. It counts your stacks: each one lights another of four segments along the arc and another of four diamonds under the orb, and at four the orb bursts. This works in fights too, where the count is read from Arcane Blast's mana cost.
+
 ## 1.13.1
 
 - The Tylesser settings window lists the addons in one column, each with its icon and name.
