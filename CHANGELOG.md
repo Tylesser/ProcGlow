@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.16.0
+
+- New procs: Maelstrom Weapon lights Lightning Bolt at 5 stacks and its art counts the five; Fingers of Frost lights Ice Lance, Eclipse lights Starfire, Infusion of Light lights Holy Light, Decimation lights Soul Fire. Each has its own moving art.
+
 ## 1.15.0
 
 - Arcane Blast also gets the two moving designs and the burst-in look. Each stack lights its part of the gauge and pops a new arcane charge in (circling the orb in design A, in a row under a turning rune circle in design B); at four stacks the orb fills and bursts with a flash, a shock ring and sparks.

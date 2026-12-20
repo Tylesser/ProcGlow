@@ -30,3 +30,7 @@ user's request). **WoW Forever only** (Interface 16001), like Codex. Workspace c
   glow sees, into `ProcGlowCharDB.procRecord` (per character, outside the profiles), 10 minutes or 1500 lines; the
   player `/reload`s and sends `WTF\Account\<account>\<realm>\<character>\SavedVariables\ProcGlow.lua`. Line format: the
   comment above `P.REC_TIME`. Read the file with care: it is the player's own (no personal data is recorded).
+- 2026-12-20 procs: Maelstrom Weapon (counter art, 5 stacks; in a fight the count from Lightning Bolt's cast time,
+  `castTime.instant`: an instant bolt = all stacks), Fingers of Frost, Eclipse, Infusion of Light, Decimation. Forever
+  has no engraving skill: a rune counts only if it is in a class trait tree. Arcane Blast (counter, mana cost reader
+  `castTime.cost`; moving designs and burst-in show with four stages, `X.Stages`). Same in Codex.
