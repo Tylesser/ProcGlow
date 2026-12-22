@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.16.1
+
+- Since the game's update of 20 November it can leave out your realm's name. The place of the proc art kept in an Edit Mode layout of one character no longer goes back to its default when that changes.
+
 ## 1.16.0
 
 - New procs: Maelstrom Weapon lights Lightning Bolt at 5 stacks and its art counts the five; Fingers of Frost lights Ice Lance, Eclipse lights Starfire, Infusion of Light lights Holy Light, Decimation lights Soul Fire. Each has its own moving art.
